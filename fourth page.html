@@ -1,0 +1,510 @@
+
+<!DOCTYPE html>
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <title>Receipt Generation</title>
+    <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 220px;
+      height: 100%;
+      background-color: #2c3e50;
+      padding-top: 20px;
+      overflow-y: auto;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar ul li a {
+      display: block;
+      color: white;
+      padding: 12px 20px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .sidebar ul li a:hover,
+    .sidebar ul li a.active {
+      background-color: #1abc9c;
+    }
+
+    .sidebar ul li ul {
+      display: none;
+      list-style: none;
+      padding-left: 20px;
+    }
+
+    .sidebar ul li:hover > ul {
+      display: block;
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 220px;
+      padding: 20px;
+    }
+
+    /* Form styling */
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    textarea,
+    input[type="file"] {
+      width: 100%;
+      padding: 6px 8px;
+      margin: 4px 0 12px 0;
+      box-sizing: border-box;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 15px;
+    }
+
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+
+    th, td {
+      padding: 6px 10px;
+      text-align: left;
+    }
+
+    button {
+      background-color: #1abc9c;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background-color: #16a085;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+      }
+
+      .main-content {
+        margin-left: 0;
+      }
+    }
+@keyframes glow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}/* Crypto Ad */
+.crypto-ad {
+  position: relative;
+  margin-top: 30px;
+  border-radius: 16px;
+  overflow: hidden;
+  height: 180px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 30px rgba(0,255,255,0.15);
+}
+
+.crypto-ad video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.7);
+}
+
+.ad-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(
+    to top,
+    rgba(2,6,23,0.9),
+    transparent
+  );
+}
+
+.ad-overlay h4 {
+  color: #67e8f9;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.ad-overlay p {
+  font-size: 12px;
+  color: #e5e7eb;
+  margin: 4px 0 10px;
+}
+
+.ad-overlay button {
+  background: linear-gradient(90deg, #22d3ee, #3b82f6);
+  border: none;
+  color: black;
+  font-weight: 600;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.ad-overlay button:hover {
+  box-shadow: 0 0 20px #22d3ee;
+}
+.crypto-ad.animated {
+  background: linear-gradient(
+    120deg,
+    #020617,
+    #0ea5e9,
+    #020617
+  );
+  background-size: 300% 300%;
+  animation: glow 6s ease infinite;
+}
+.crypto-widget {
+  margin-top: 30px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(16px);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 0 40px rgba(0,255,255,0.12);
+  border: 1px solid rgba(0,255,255,0.15);
+}
+
+.crypto-widget h2 {
+  color: #67e8f9;
+  margin-bottom: 15px;
+}
+/* Crypto Ads Slider */
+  .crypto-ads-container {
+    background: #111827;
+    color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 40px;
+    overflow: hidden;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .crypto-ads-slider {
+    display: flex;
+    animation: slide 10s linear infinite;
+  }
+
+  .crypto-ad {
+    min-width: 100%;
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    color: #0d6efd;
+    padding: 10px 0;
+  }
+.btn-print { background-color: #0d6efd; }
+
+    </style>
+</head>
+<body>
+ <nav id="namenu" class="sidebar">
+  <ul>
+    <li>
+        <a href="#" class="active">Dashboard</a>
+    </li>
+    <li>
+        <a href="starter page.html">⛑ Review of Budget Allocations</a>
+    </li>
+    <li>
+         <a href="second page.html">Facilty Assessment Questionnare</a>
+    </li>
+    <li>
+         <a href="third page.html">Focused Group Discussions</a>
+    </li>
+    <li>
+         <a href="accountant.html">Wage Calculator</a>
+    </li>
+    <li class="dropdown">
+       <a href="#">More pages</a>
+   <ul>
+      <li>
+         <a href="fourth page.html">Online Training Allowance Allocations</a>
+      </li>
+     <li>
+        <a href="index.html">README.TXT</a>
+     </li>
+     <li>
+        <a href="appointment.html">Meet &amp; Engage</a>
+     </li>
+     <li>
+        <a href="experience.html">Experience</a>
+     </li>
+     <li>
+        <a href="faq.html">Check Availability</a>
+    </li>
+    </ul>
+  </li>
+<li>
+      <a href="404.html">Contact</a>
+    </li>
+  </ul>
+<div class="crypto-ad">
+  <video autoplay="" muted="" loop="" playsinline="">
+    <source src="crypto-ad.mp4" type="video/mp4">
+  </video>
+
+  <div class="ad-overlay">
+    <h4>Trade Crypto Smarter</h4>
+    <p>AI Signals • Low Fees • Web3 Ready</p>
+    <button>Start Trading</button>
+  </div>
+</div>
+  </nav>
+
+<div class="main-content">
+<div class="container">
+    <h2>Payment of Research Assistants</h2>
+    <h3>Activity Registration Form</h3>
+      <label>Transaction ID</label>
+      <input type="text" id="txtTransID" readonly="">
+    
+    <label for="project-title">Title of Project:</label>
+    <input type="text" id="project-title" required="">
+    
+    <label for="venue">Venue:</label>
+    <input type="text" id="venue" required="">
+    
+    <label for="date">Date:</label>
+    <input type="date" id="date" required="">
+    
+    <h3>Recipient Details</h3>
+    <div id="recipients">
+        <div class="recipient">
+            <label for="recipient-name-1">Name of Recipient:</label>
+             <input type="text" id="recipient-name-1" required="">
+            <select id="name-1" required="">
+        <option value="">Select Name</option>
+        <option value="Samuel Kimanthi">Samuel Kimanthi</option>
+        <option value="Jeniffer">Jeniffer</option>
+        <option value="John">John</option>
+        <option value="Mercy Kioko">Mercy Kioko</option>
+        <option value="Victor Mathu">Victor Mathu</option>
+        <option value="Mark">Mark</option>
+        <option value="Purity Akinyi">Purity Akinyi</option>
+        <option value="Elizabeth Auma">Elizabeth Auma</option>
+        <option value="Wachelon Andrew">Wachelon Andrew</option>
+        <option value="Ismael">Ismael</option>
+        <option value="Nancy Apondi">Nancy Apondi</option>
+        <option value="Maureen Oduor">Maureen Oduor</option>
+        <option value="Other">Other</option>
+    </select>
+            
+            <label for="sex-1">Sex:</label>
+            <input type="text" id="sex-1" required="">
+            <select id="sex-1" required="">
+                <option value="">Select</option>
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+                <option value="O">Other</option>
+            </select>
+            
+            <label for="designation-1">Designation:</label>
+            <input type="text" id="designation-1" required="">
+            
+            <label for="organization-1">Organization:</label>
+             <input type="text" id="organization-1" required="">
+             <select id="organization-1" required="">
+            <option value="">Select Organization</option>
+        <option value="NGO">NGO</option>
+        <option value="County Government">County Government</option>
+        <option value="National Government">National Government</option>
+        <option value="Parastal">Parastal</option>
+        <option value="Non-profit Organization">Non_Profit Organization</option>
+        <option value="Catholic based org">Catholic Based Organization</option>
+        <option value="University">University</option>
+        </select>
+            
+            <label for="cell-no-1">Cell No:</label>
+            <input type="tel" id="cell-no-1" required="">
+            
+            <label for="id-no-1">Employee ID No:</label>
+            <input type="text" id="id-no-1" required="">
+        </div>
+    <div class="recipient">
+            <h4>Recipient 2</h4>
+            <label for="recipient-name-2">Name of Recipient:</label>
+                  <select id="name-2" required="">
+        <option value="">Select Name</option>
+        <option value="Samuel Kimanthi">Samuel Kimanthi</option>
+        <option value="Jeniffer">Jeniffer</option>
+        <option value="John">John</option>
+        <option value="Mercy Kioko">Mercy Kioko</option>
+        <option value="Victor Mathu">Victor Mathu</option>
+        <option value="Mark">Mark</option>
+        <option value="Purity Akinyi">Purity Akinyi</option>
+        <option value="Elizabeth Auma">Elizabeth Auma</option>
+        <option value="Wachelon Andrew">Wachelon Andrew</option>
+        <option value="Ismael">Ismael</option>
+        <option value="Nancy Apondi">Nancy Apondi</option>
+        <option value="Maureen Oduor">Maureen Oduor</option>
+        <option value="Other">Other</option>
+    </select>
+            <label for="sex-2">Sex:</label>
+            <select id="sex-2" required="">
+                <option value="">Select</option>
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+                <option value="O">Other</option>
+            </select>
+            <label for="designation-2">Designation:</label>
+            <input type="text" id="designation-2" required="">
+            <label for="organization-2">Organization:</label>
+            <select id="organization-2" required="">
+            <option value="">Select Organization</option>
+        <option value="NGO">NGO</option>
+        <option value="County Government">County Government</option>
+        <option value="National Government">National Government</option>
+        <option value="Parastal">Parastal</option>
+        <option value="Non-profit Organization">Non_Profit Organization</option>
+        <option value="Catholic based org">Catholic Based Organization</option>
+        <option value="University">University</option>
+        </select>
+            <label for="cell-no-2">Cell No:</label>
+            <input type="tel" id="cell-no-2" required="">
+            <label for="id-no-2">ID No:</label>
+            <input type="text" id="id-no-2" required="">
+        </div></div>
+
+    <div class="flex-container">
+        <button type="button" onclick="addRecipient()">Add Another Recipient</button>
+        <button type="button" onclick="generateReceipt()">Generate Receipt</button>
+         <button type="button" onclick="printReceipt()">Print Receipt</button>
+    </div>
+
+    <div id="receipt" class="receipt" style="display:none;"><div>
+    
+</div>
+
+<script>
+    let recipientCount = 1;
+
+    function addRecipient() {
+        recipientCount++;
+        const txtTransID = document.getElementById('txtTransID');
+        const recipientsDiv = document.getElementById("recipients");
+        const newRecipient = document.createElement("div");
+        newRecipient.classList.add("recipient");
+        newRecipient.innerHTML = `
+            <h4>Recipient ${recipientCount}</h4>
+            <label for="recipient-name-${recipientCount}">Name of Recipient:</label>
+                  <select id="name-${recipientCount}" required>
+        <option value="">Select Name</option>
+        <option value="Samuel Kimanthi">Samuel Kimanthi</option>
+        <option value="Jeniffer">Jeniffer</option>
+        <option value="John">John</option>
+        <option value="Mercy Kioko">Mercy Kioko</option>
+        <option value="Victor Mathu">Victor Mathu</option>
+        <option value="Mark">Mark</option>
+        <option value="Purity Akinyi">Purity Akinyi</option>
+        <option value="Elizabeth Auma">Elizabeth Auma</option>
+        <option value="Wachelon Andrew">Wachelon Andrew</option>
+        <option value="Ismael">Ismael</option>
+        <option value="Nancy Apondi">Nancy Apondi</option>
+        <option value="Maureen Oduor">Maureen Oduor</option>
+        <option value="Other">Other</option>
+    </select>
+            <label for="sex-${recipientCount}">Sex:</label>
+            <select id="sex-${recipientCount}" required>
+                <option value="">Select</option>
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+                <option value="O">Other</option>
+            </select>
+            <label for="designation-${recipientCount}">Designation:</label>
+            <input type="text" id="designation-${recipientCount}" required>
+            <label for="organization-${recipientCount}">Organization:</label>
+            <select id="organization-${recipientCount}" required>
+            <option value="">Select Organization</option>
+        <option value="NGO">NGO</option>
+        <option value="County Government">County Government</option>
+        <option value="National Government">National Government</option>
+        <option value="Parastal">Parastal</option>
+        <option value="Non-profit Organization">Non_Profit Organization</option>
+        <option value="Catholic based org">Catholic Based Organization</option>
+        <option value="University">University</option>
+        </select>
+            <label for="cell-no-${recipientCount}">Cell No:</label>
+            <input type="tel" id="cell-no-${recipientCount}" required>
+            <label for="id-no-${recipientCount}">ID No:</label>
+            <input type="text" id="id-no-${recipientCount}" required>
+        `;
+        recipientsDiv.appendChild(newRecipient);
+    }
+const txtTransID = document.getElementById('txtTransID');
+    function generateReceipt() {
+        const projectTitle = document.getElementById('project-title').value;
+        const venue = document.getElementById('venue').value;
+        const date = document.getElementById('date').value;
+
+        const receiptDiv = document.getElementById("receipient");
+        let receiptContent = `<h3>Receipt</h3>`;
+        receiptContent += `<strong>Project Title:</strong> ${projectTitle}<br>`;
+        receiptContent += `<strong>Venue:</strong> ${venue}<br>`;
+        receiptContent += `<strong>Date:</strong> ${date}<br><br>`;
+        receiptContent += `<strong>Recipient Details:</strong><br>`;
+
+        for (let i = 1; i <= recipientCount; i++) {
+            const name = document.getElementById(`recipient-name-${i}`).value;
+            const sex = document.getElementById(`sex-${i}`).value;
+            const designation = document.getElementById(`designation-${i}`).value;
+            const organization = document.getElementById(`organization-${i}`).value;
+            const cellNo = document.getElementById(`cell-no-${i}`).value;
+            const idNo = document.getElementById(`id-no-${i}`).value;
+
+            if (name) {
+                receiptContent += `<strong>Recipient ${i}:</strong><br>`;
+                receiptContent += `Name: ${name}<br>`;
+                receiptContent += `Sex: ${sex}<br>`;
+                receiptContent += `Designation: ${designation}<br>`;
+                receiptContent += `Organization: ${organization}<br>`;
+                receiptContent += `Cell No: ${cellNo}<br>`;
+                receiptContent += `ID No: ${idNo}<br><br>`;
+            }
+        }
+
+        receiptDiv.innerHTML = receiptContent;
+        receiptDiv.style.display = "block";
+    }
+
+</script>
+
+       </div>
+     
+</div></div></body></html>

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Index - MediNest Bootstrap Template</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 220px;
+      height: 100%;
+      background-color: #2c3e50;
+      padding-top: 20px;
+      overflow-y: auto;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar ul li a {
+      display: block;
+      color: white;
+      padding: 12px 20px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .sidebar ul li a:hover,
+    .sidebar ul li a.active {
+      background-color: #1abc9c;
+    }
+
+    .sidebar ul li ul {
+      display: none;
+      list-style: none;
+      padding-left: 20px;
+    }
+
+    .sidebar ul li:hover > ul {
+      display: block;
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 220px;
+      padding: 20px;
+    }
+
+    /* Form styling */
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    textarea,
+    input[type="file"] {
+      width: 100%;
+      padding: 6px 8px;
+      margin: 4px 0 12px 0;
+      box-sizing: border-box;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 15px;
+    }
+
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+
+    th, td {
+      padding: 6px 10px;
+      text-align: left;
+    }
+
+    button {
+      background-color: #1abc9c;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background-color: #16a085;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+      }
+
+      .main-content {
+        margin-left: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <nav id="navmenu" class="sidebar">
+    <ul>
+      <li><a href="starter page.html" class="active">Home</a></li>
+      <li><a href="second page.html">About</a></li>
+      <li><a href="third page.html">Departments</a></li>
+      <li><a href="menu.html">Services</a></li>
+      <li><a href="fourth page.html">Doctors</a></li>
+      <li class="dropdown">
+        <a href="#">More Pages</a>
+        <ul>
+          <li><a href="department-details.html">Department Details</a></li>
+          <li><a href="service-details.html">Service Details</a></li>
+          <li><a href="appointment.html">Appointment</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Main content -->
+  <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Index - MediNest Bootstrap Template</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <style>
+.sidebar {
+  position: fixed;       /* Stays fixed on the left */
+  top: 0;
+  left: 0;
+  width: 220px;          /* Adjust width as needed */
+  height: 100%;
+  background-color: #2c3e50; /* Dark blue */
+  padding-top: 20px;
+  overflow-y: auto;      /* Scroll if menu is long */
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar ul li {
+  position: relative;
+}
+
+.sidebar ul li a {
+  display: block;
+  color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.sidebar ul li a:hover,
+.sidebar ul li a.active {
+  background-color: #1abc9c; /* Green highlight */
+}
+
+.sidebar ul li ul {
+  display: none;          /* Hide submenus */
+  list-style: none;
+  padding-left: 20px;
+}
+
+.sidebar ul li:hover > ul {
+  display: block;         /* Show submenu on hover */
+}
+
+/* Main content shifted right to avoid overlapping sidebar */
+.main-content {
+  margin-left: 220px;  /* Same as sidebar width */
+  padding: 20px;
+}
+
+/* Responsive for smaller screens */
+@media (max-width: 768px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+  .main-content {
+    margin-left: 0;
+  }
+}
+
+/* Optional: make inputs full width */
+textarea, input[type="text"], input[type="number"], input[type="date"], input[type="file"] {
+    width: 100%;
+    box-sizing: border-box;
+}
+</style>
+
+</head>
+
+<body>
+  <nav id="navmenu" class="sidebar">
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="departments.html">Departments</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="doctors.html">Doctors</a></li>
+      <li class="dropdown">
+        <a href="#"><span>More Pages</span></a>
+        <ul>
+          <li><a href="department-details.html">Department Details</a></li>
+          <li><a href="service-details.html">Service Details</a></li>
+          <li><a href="appointment.html">Appointment</a></li>
+        </ul>
+      </li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Wrap page content inside main-content -->
+
+  <div class="main-content">
+    <div class="container">
+
+```
+  <h2>Project Form</h2>
+  <h3>Review of Budget Allocation for FP at County Level</h3>
+
+  <!-- PART A -->
+  <h3>Part A: Identification</h3>
+
+  <label>County:</label>
+  <input type="text">
+
+  <label>Name of Respondent:</label>
+  <input type="text">
+
+  <label>Position of Respondent:</label>
+  <input type="text">
+
+  <label>Date:</label>
+  <input type="date">
+
+  <!-- PART B -->
+  <h3>Part B: Financial Information</h3>
+
+  <p><strong>1. Do you have a budget committee?</strong></p>
+  <div class="radio-group">
+    <label><input type="radio" name="budget_committee" value="yes"> YES</label>
+    <label><input type="radio" name="budget_committee" value="no"> NO</label>
+  </div>
+
+  <p><strong>(a) If yes, who is the committee comprised of by job designations?</strong></p>
+  <textarea></textarea>
+
+  <p><strong>(b) If yes, what is the breakdown by gender?</strong></p>
+
+  <table>
+    <tr>
+      <th>Gender</th>
+      <th>Number</th>
+    </tr>
+    <tr>
+      <td>Male</td>
+      <td><input type="number"></td>
+    </tr>
+    <tr>
+      <td>Female</td>
+      <td><input type="number"></td>
+    </tr>
+    <tr>
+      <td><strong>Total</strong></td>
+      <td><input type="number"></td>
+    </tr>
+  </table>
+
+  <p><strong>(c) Were the members of health involved in budgeting?</strong></p>
+  <div class="radio-group">
+    <label><input type="radio" name="health_involved" value="yes"> YES</label>
+    <label><input type="radio" name="health_involved" value="no"> NO</label>
+  </div>
+
+  <p><strong>(d) If yes, how were they involved?</strong></p>
+  <textarea></textarea>
+
+  <p><strong>2. How were the budget estimates for health determined in the county?</strong></p>
+  <textarea></textarea>
+
+  <!-- Q3 -->
+  <p><strong>3. What was the approved budget for the county for the following financial year?</strong></p>
+
+  <table>
+    <tr>
+      <th>VOTE</th>
+      <th>2022/2023 (Kshs)</th>
+      <th>2023/2024 (Kshs)</th>
+      <th>2024/2025 (Kshs)</th>
+    </tr>
+    <tr>
+      <td>Recurrent</td>
+      <td><input type="number"></td>
+      <td><input type="number"></td>
+      <td><input type="number"></td>
+    </tr>
+    <tr>
+      <td>Development</td>
+      <td><input type="number"></td>
+      <td><input type="number"></td>
+      <td><input type="number"></td>
+    </tr>
+    <tr>
+      <td><strong>Total</strong></td>
+      <td><input type="number"></td>
+      <td><input type="number"></td>
+      <td><input type="number"></td>
+    </tr>
+  </table>
+
+  <!-- Q4 -->
+  <p><strong>4. What was the approved budget for the county Department of Health for the following financial year?</strong></p>
+
+  <table>
+    <tr>
+      <th>VOTE</th>
+      <th>2022/2023 (Kshs)</th>
+      <th>2023/2024 (Kshs)</th>
+      <th>2024/2025 (Kshs)</th>
+    </tr>
+    <tr>
+      <td>Recurrent</td>
+      <td><input type="number"></td>
+      <td><input type="number"></td>
+      <td><input type="number"></td>
+    </tr>
+    <tr>
+      <td>Development</td>
+      <td><input type="number"></td>
+      <td><input type="number"></td>
+      <td><input type="number"></td>
+    </tr>
+    <tr>
+      <td><strong>Total</strong></td>
+      <td><input type="number"></td>
+      <td><input type="number"></td>
+      <td><input type="number"></td>
+    </tr>
+  </table>
+
+  <!-- Q5 -->
+  <p><strong>5. Did you face any delays in disbursing exchequer issues to Ministry of Health?</strong></p>
+  <div class="radio-group">
+    <label><input type="radio" name="delays" value="yes"> YES</label>
+    <label><input type="radio" name="delays" value="no"> NO</label>
+  </div>
+
+  <p><strong>(a) If yes, what were the major causes of the delays?</strong></p>
+  <textarea></textarea>
+
+  <!-- Q6 -->
+  <p><strong>6. Were there discrepancies between the approved budget and actual expenditures?</strong></p>
+  <div class="radio-group">
+    <label><input type="radio" name="discrepancies" value="yes"> YES</label>
+    <label><input type="radio" name="discrepancies" value="no"> NO</label>
+  </div>
+
+  <p><strong>(a) If YES, what were the reasons?</strong></p>
+  <textarea></textarea>
+
+  <!-- Q7 -->
+  <p><strong>7. Did you spend all the funds allocated for the MoH financial year above?</strong></p>
+  <div class="radio-group">
+    <label><input type="radio" name="funds_spent" value="yes"> YES</label>
+    <label><input type="radio" name="funds_spent" value="no"> NO</label>
+  </div>
+
+  <p><strong>(a) If NO, why?</strong></p>
+  <textarea></textarea>
+
+  <!-- Q8 -->
+  <p><strong>8. What were the actual expenditures in the following financial year?</strong></p>
+  <table>
+    <tr>
+      <th>VOTE</th>
+      <th>2021/2022 (Kshs)</th>
+    </tr>
+    <tr>
+      <td>Recurrent</td>
+      <td><input type="number"></td>
+    </tr>
+    <tr>
+      <td>Development</td>
+      <td><input type="number"></td>
+    </tr>
+    <tr>
+      <td><strong>Total</strong></td>
+      <td><input type="number"></td>
+    </tr>
+  </table>
+
+  <!-- Q9 -->
+  <p><strong>9. Were there any other specific challenges with the county treasury regarding AIE disbursement?</strong></p>
+  <textarea></textarea>
+
+  <!-- Q10 -->
+  <p><strong>10. Who is involved in providing budget inputs for RH Budgets in the Health Department?</strong></p>
+  <textarea></textarea>
+
+  <!-- Q11 -->
+  <p><strong>11. Who is involved in providing budget inputs for FP Budgets in the RH Budget of Health Department?</strong></p>
+  <textarea></textarea>
+
+  <!-- Q12 -->
+  <p><strong>12. Describe the stages in the budgeting process from initiation to submission.</strong></p>
+  <textarea style="height: 140px;"></textarea>
+
+  <!-- Q13 -->
+  <p><strong>13. Are the Health Department inputs incorporated in full?</strong></p>
+  <div class="radio-group">
+    <label><input type="radio" name="inputs_incorporated" value="yes"> YES</label>
+    <label><input type="radio" name="inputs_incorporated" value="no"> NO</label>
+  </div>
+
+  <p><strong>(a) If NO, at what stage are the inputs dropped or adjusted?</strong></p>
+  <textarea></textarea>
+
+  <!-- Q14 -->
+  <p><strong>14. Suggestions to ensure the inputs are incorporated in full:</strong></p>
+  <textarea></textarea>
+
+  <!-- Q15 -->
+  <p><strong>15. Is the County DoH Budget itemized?</strong></p>
+  <div class="radio-group">
+    <label><input type="radio" name="budget_itemized" value="yes"> YES</label>
+    <label><input type="radio" name="budget_itemized" value="no"> NO</label>
+  </div>
+
+  <p><strong>(a) If YES, upload the soft copy:</strong></p>
+  <input type="file"><br><br>
+
+  <p><strong>(b) Who has the Budget inputs for FP Commodities?</strong></p>
+  <textarea></textarea>
+
+  <p><strong>(c) Do you face challenges in budgeting for FP?</strong></p>
+  <div class="radio-group">
+    <label><input type="radio" name="fp_challenges" value="yes"> YES</label>
+    <label><input type="radio" name="fp_challenges" value="no"> NO</label>
+  </div>
+
+  <p><strong>(d) If YES, what challenges?</strong></p>
+  <textarea></textarea>
+
+  <!-- Q16 -->
+  <p><strong>16. What recommendations would you give to tackle the above challenges?</strong></p>
+  <textarea style="height: 120px;"></textarea>
+
+  <!-- Navigation -->
+  <button onclick="window.location.href='second page.html'">Next Page →</button>
+
+
+</div>
+```
+
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const body = document.body;
+    const mobileToggle = document.getElementById('mobileToggle');
+    const dropdownToggles = document.querySelectorAll('#navmenu .dropdown > a, #navmenu .dropdown .dropdown > a');
+
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', () => {
+        const isActive = body.classList.toggle('mobile-nav-active');
+        mobileToggle.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+      });
+    }
+
+    // Handle dropdown behavior (click on mobile, hover already handled via CSS on desktop)
+    dropdownToggles.forEach(link => {
+      link.addEventListener('click', (e) => {
+        const isDesktop = window.matchMedia('(min-width: 992px)').matches;
+        if (isDesktop) return; // desktop handled by CSS :hover
+
+        e.preventDefault();
+        const parentLi = link.parentElement;
+        const subMenu = parentLi.querySelector('ul');
+
+        if (!subMenu) return;
+
+        if (subMenu.classList.contains('dropdown-active')) {
+          subMenu.classList.remove('dropdown-active');
+        } else {
+          // Close sibling submenus
+          const siblings = parentLi.parentElement.querySelectorAll(':scope > li > ul.dropdown-active');
+          siblings.forEach(sib => sib.classList.remove('dropdown-active'));
+          subMenu.classList.add('dropdown-active');
+        }
+      });
+    });
+
+    // Close mobile menu when clicking outside panel
+    document.addEventListener('click', (e) => {
+      const navmenu = document.getElementById('navmenu');
+      if (!body.classList.contains('mobile-nav-active')) return;
+      if (!navmenu.contains(e.target)) {
+        body.classList.remove('mobile-nav-active');
+        mobileToggle && mobileToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Close mobile menu on resize to desktop
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 992 && body.classList.contains('mobile-nav-active')) {
+        body.classList.remove('mobile-nav-active');
+        mobileToggle && mobileToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+
+</body>
+
+</html>
+
+

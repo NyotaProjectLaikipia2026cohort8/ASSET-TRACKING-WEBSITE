@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Project Form 1 - Budget Allocation Review</title>
+
+ <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 220px;
+      height: 100%;
+      background-color: #2c3e50;
+      padding-top: 20px;
+      overflow-y: auto;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .sidebar ul li a {
+      display: block;
+      color: white;
+      padding: 12px 20px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .sidebar ul li a:hover,
+    .sidebar ul li a.active {
+      background-color: #1abc9c;
+    }
+
+    .sidebar ul li ul {
+      display: none;
+      list-style: none;
+      padding-left: 20px;
+    }
+
+    .sidebar ul li:hover > ul {
+      display: block;
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 220px;
+      padding: 20px;
+    }
+
+    /* Form styling */
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    textarea,
+    input[type="file"] {
+      width: 100%;
+      padding: 6px 8px;
+      margin: 4px 0 12px 0;
+      box-sizing: border-box;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 15px;
+    }
+
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+
+    th, td {
+      padding: 6px 10px;
+      text-align: left;
+    }
+
+    button {
+      background-color: #1abc9c;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background-color: #16a085;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+      }
+
+      .main-content {
+        margin-left: 0;
+      }
+    }
+@keyframes glow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}/* Crypto Ad */
+.crypto-ad {
+  position: relative;
+  margin-top: 30px;
+  border-radius: 16px;
+  overflow: hidden;
+  height: 180px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 0 30px rgba(0,255,255,0.15);
+}
+
+.crypto-ad video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.7);
+}
+
+.ad-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(
+    to top,
+    rgba(2,6,23,0.9),
+    transparent
+  );
+}
+
+.ad-overlay h4 {
+  color: #67e8f9;
+  font-size: 14px;
+  text-transform: uppercase;
+}
+
+.ad-overlay p {
+  font-size: 12px;
+  color: #e5e7eb;
+  margin: 4px 0 10px;
+}
+
+.ad-overlay button {
+  background: linear-gradient(90deg, #22d3ee, #3b82f6);
+  border: none;
+  color: black;
+  font-weight: 600;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.ad-overlay button:hover {
+  box-shadow: 0 0 20px #22d3ee;
+}
+.crypto-ad.animated {
+  background: linear-gradient(
+    120deg,
+    #020617,
+    #0ea5e9,
+    #020617
+  );
+  background-size: 300% 300%;
+  animation: glow 6s ease infinite;
+}
+.crypto-widget {
+  margin-top: 30px;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(16px);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 0 40px rgba(0,255,255,0.12);
+  border: 1px solid rgba(0,255,255,0.15);
+}
+
+.crypto-widget h2 {
+  color: #67e8f9;
+  margin-bottom: 15px;
+}
+/* Crypto Ads Slider */
+  .crypto-ads-container {
+    background: #111827;
+    color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 40px;
+    overflow: hidden;
+    max-width: 900px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .crypto-ads-slider {
+    display: flex;
+    animation: slide 10s linear infinite;
+  }
+
+  .crypto-ad {
+    min-width: 100%;
+    text-align: center;
+    font-weight: bold;
+    font-size: 18px;
+    color: #0d6efd;
+    padding: 10px 0;
+  }
+
+    </style>
+</head>
+
+<body>
+<!-- NAVIGATION -->
+<header>
+<nav id="namenu" class="sidebar">
+  <ul>
+    <li>
+        <a href="#" class="active">⛑ Review of Budget Allocations</a>
+    </li>
+    <li>
+        <a href="second page.html">Facilty Assessment Questionnare</a>
+    </li>
+    <li>
+         <a href="third page.html">Focused Group Discussions</a>
+    </li>
+    <li>
+         <a href="fourth page.html">Online Training Allowance Allocations</a>
+    </li>
+    <li>
+         <a href="accountant.html">⛑ Wage Calculator</a>
+    </li>
+    <li class="dropdown">
+       <a href="#">More pages</a>
+   <ul>
+      <li>
+         <a href="fourth page.html">Online training allowance Allocations</a>
+      </li>
+     <li>
+        <a href="index.html">README.TXT</a>
+     </li>
+     <li>
+        <a href="appointment.html">Meet & Engage</a>
+     </li>
+     <li>
+        <a href="experience.html">Experience</a>
+     </li>
+     <li>
+        <a href="availability.html">Check Availability</a>
+    </li>
+    </ul>
+  </li>
+<li>
+      <a href="404.html">Contact</a>
+    </li>
+  </ul>
+<div class="crypto-ad">
+  <video autoplay muted loop playsinline>
+    <source src="crypto-ad.mp4" type="video/mp4">
+  </video>
+
+  <div class="ad-overlay">
+    <h4>Trade Crypto Smarter</h4>
+    <p>AI Signals • Low Fees • Web3 Ready</p>
+    <button>Start Trading</button>
+  </div>
+</div>
+</nav>
+
+
+  <!-- PAGE CONTENT -->
+  <div class="main-content">
+    <div class="container">
+
+      <h2>Project Form</h2>
+      <h3>Review of Budget Allocation for FP at County Level</h3>
+
+      <!-- PART A -->
+      <h3>Part A: Identification</h3>
+
+      <label>County:</label>
+      <select id="profile" required>
+            <option value="">Select Name</option>
+             <option value="Kilifi">Kilifi</option>
+             <option value="Mombasa">Mombasa</option>
+             <option value="Nyandarua">Nyandarua</option>
+             <option value="Meru">Meru</option>
+             <option value="Laikipia">Laikipia</option>
+             <option value="Nakuru">Nakuru</option>
+             <option value="Uasin gishu">Uasin gishu</option>
+             <option value="Trans-Nzoia">Trans-Nzoia</option>
+             <option value="West pokot">West Pokot</option>
+             <option value="Bungoma">Bungoma</option>
+             <option value="Nandi">Nandi</option>
+        </select>
+
+      <label>Name of Respondent:</label>
+      <input type="text">
+
+      <label>Position of Respondent:</label>
+      <input type="text">
+
+      <label>Date:</label>
+      <input type="date">
+
+      <!-- PART B -->
+      <h3>Part B: Financial Information</h3>
+
+      <p><strong>1. Do you have a budget committee?</strong></p>
+      <div class="radio-group">
+        <label><input type="radio" name="budget_committee" value="yes"> YES</label>
+        <label><input type="radio" name="budget_committee" value="no"> NO</label>
+      </div>
+
+      <p><strong>(a) If yes, who is the committee comprised of by job designations?</strong></p>
+      <textarea></textarea>
+
+      <p><strong>(b) If yes, what is the breakdown by gender?</strong></p>
+
+      <table>
+        <tr>
+          <th>Gender</th>
+          <th>Number</th>
+        </tr>
+        <tr>
+          <td>Male</td>
+          <td><input type="number"></td>
+        </tr>
+        <tr>
+          <td>Female</td>
+          <td><input type="number"></td>
+        </tr>
+        <tr>
+          <td><strong>Total</strong></td>
+          <td><input type="number"></td>
+        </tr>
+      </table>
+
+      <p><strong>(c) Were the members of health involved in budgeting?</strong></p>
+      <div class="radio-group">
+        <label><input type="radio" name="health_involved" value="yes"> YES</label>
+        <label><input type="radio" name="health_involved" value="no"> NO</label>
+      </div>
+
+      <p><strong>(d) If yes, how were they involved?</strong></p>
+      <textarea></textarea>
+
+      <p><strong>2. How were the budget estimates for health determined in the county?</strong></p>
+      <textarea></textarea>
+
+      <!-- Q3 -->
+      <p><strong>3. What was the approved budget for the county for the following financial year?</strong></p>
+
+      <table>
+        <tr>
+          <th>VOTE</th>
+          <th>2022/2023 (Kshs)</th>
+          <th>2023/2024 (Kshs)</th>
+          <th>2024/2025 (Kshs)</th>
+        </tr>
+        <tr>
+          <td>Recurrent</td>
+          <td><input type="number"></td>
+          <td><input type="number"></td>
+          <td><input type="number"></td>
+        </tr>
+        <tr>
+          <td>Development</td>
+          <td><input type="number"></td>
+          <td><input type="number"></td>
+          <td><input type="number"></td>
+        </tr>
+        <tr>
+          <td><strong>Total</strong></td>
+          <td><input type="number"></td>
+          <td><input type="number"></td>
+          <td><input type="number"></td>
+        </tr>
+      </table>
+
+      <!-- Q4 -->
+      <p><strong>4. What was the approved budget for the county Department of Health for the following financial year?</strong></p>
+
+      <table>
+        <tr>
+          <th>VOTE</th>
+          <th>2022/2023 (Kshs)</th>
+          <th>2023/2024 (Kshs)</th>
+          <th>2024/2025 (Kshs)</th>
+        </tr>
+        <tr>
+          <td>Recurrent</td>
+          <td><input type="number"></td>
+          <td><input type="number"></td>
+          <td><input type="number"></td>
+        </tr>
+        <tr>
+          <td>Development</td>
+          <td><input type="number"></td>
+          <td><input type="number"></td>
+          <td><input type="number"></td>
+        </tr>
+        <tr>
+          <td><strong>Total</strong></td>
+          <td><input type="number"></td>
+          <td><input type="number"></td>
+          <td><input type="number"></td>
+        </tr>
+      </table>
+
+      <!-- Q5 -->
+      <p><strong>5. Did you face any delays in disbursing exchequer issues to Ministry of Health?</strong></p>
+      <div class="radio-group">
+        <label><input type="radio" name="delays" value="yes"> YES</label>
+        <label><input type="radio" name="delays" value="no"> NO</label>
+      </div>
+
+      <p><strong>(a) If yes, what were the major causes of the delays?</strong></p>
+      <textarea></textarea>
+
+      <!-- Q6 -->
+      <p><strong>6. Were there discrepancies between the approved budget and actual expenditures?</strong></p>
+      <div class="radio-group">
+        <label><input type="radio" name="discrepancies" value="yes"> YES</label>
+        <label><input type="radio" name="discrepancies" value="no"> NO</label>
+      </div>
+
+      <p><strong>(a) If YES, what were the reasons?</strong></p>
+      <textarea></textarea>
+
+      <!-- Q7 -->
+      <p><strong>7. Did you spend all the funds allocated for the MoH financial year above?</strong></p>
+      <div class="radio-group">
+        <label><input type="radio" name="funds_spent" value="yes"> YES</label>
+        <label><input type="radio" name="funds_spent" value="no"> NO</label>
+      </div>
+
+      <p><strong>(a) If NO, why?</strong></p>
+      <textarea></textarea>
+
+      <!-- Q8 -->
+      <p><strong>8. What were the actual expenditures in the following financial year?</strong></p>
+      <table>
+        <tr>
+          <th>VOTE</th>
+          <th>2021/2022 (Kshs)</th>
+        </tr>
+        <tr>
+          <td>Recurrent</td>
+          <td><input type="number"></td>
+        </tr>
+        <tr>
+          <td>Development</td>
+          <td><input type="number"></td>
+        </tr>
+        <tr>
+          <td><strong>Total</strong></td>
+          <td><input type="number"></td>
+        </tr>
+      </table>
+
+      <!-- Q9 -->
+      <p><strong>9. 9.	Were there any other specific challenges or problems that you faced in your transactions with the county treasury with respect to disbursement of AIEs?</strong></p>
+      <textarea></textarea>
+
+      <!-- Q10 -->
+      <p><strong>10. Who are involved in providing budget inputs for RH Budgets in the health Department?</strong></p>
+      <textarea></textarea>
+
+      <!-- Q11 -->
+      <p><strong>11.  Who are involved in providing budgets inputs for FP Budgets in the RH Budget of Health Department?</strong></p>
+      <textarea></textarea>
+
+      <!-- Q12 -->
+      <p><strong>12. Please describe the stages in the budgeting process from the time the communication to initiate budgeting process is received at the county Health Department to completion and submission of the budgets.</strong></p>
+      <textarea style="height: 140px;"></textarea>
+
+      <!-- Q13 -->
+      <p><strong>13. In your opinion are the Health Departments inputs into the Budget incorporated in full?</strong></p>
+      <div class="radio-group">
+        <label><input type="radio" name="inputs_incorporated" value="yes"> YES</label>
+        <label><input type="radio" name="inputs_incorporated" value="no"> NO</label>
+      </div>
+
+      <p><strong>(a) If NO, at what stage are the inputs dropped or adjusted?</strong></p>
+      <textarea></textarea>
+
+      <!-- Q14 -->
+      <p><strong>14. What suggestions would you provide to ensure the inputs are incorporated in full?</strong></p>
+      <textarea></textarea>
+
+      <!-- Q15 -->
+      <p><strong>15. Is the County DoH Budget itemized?</strong></p>
+      <div class="radio-group">
+        <label><input type="radio" name="budget_itemized" value="yes"> YES</label>
+        <label><input type="radio" name="budget_itemized" value="no"> NO</label>
+      </div>
+
+      <p><strong>(a) If YES, upload the soft copy:</strong></p>
+      <input type="file"><br><br>
+
+      <p><strong>(b) Who has the Budget inputs for FP Commodities?</strong></p>
+      <textarea></textarea>
+
+      <p><strong>(c) Do you face challenges in budgeting for FP?</strong></p>
+      <div class="radio-group">
+        <label><input type="radio" name="fp_challenges" value="yes"> YES</label>
+        <label><input type="radio" name="fp_challenges" value="no"> NO</label>
+      </div>
+
+      <p><strong>(d) If YES, what challenges?</strong></p>
+      <textarea></textarea>
+
+      <!-- Q16 -->
+      <p><strong>16. What recommendations would you give to tackle the above challenges?</strong></p>
+      <textarea style="height: 120px;"></textarea>
+
+      <!-- Navigation -->
+      <form id="myForm">
+      <button type="submit">Submit Data for Analysis</button>
+      </form>
+
+    </div>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    const body = document.body;
+    const mobileToggle = document.getElementById('mobileToggle');
+    const dropdownToggles = document.querySelectorAll('#navmenu .dropdown > a, #navmenu .dropdown .dropdown > a');
+
+    if (mobileToggle) {
+      mobileToggle.addEventListener('click', () => {
+        const isActive = body.classList.toggle('mobile-nav-active');
+        mobileToggle.setAttribute('aria-expanded', isActive ? 'true' : 'false');
+      });
+    }
+
+    // Handle dropdown behavior (click on mobile, hover already handled via CSS on desktop)
+    dropdownToggles.forEach(link => {
+      link.addEventListener('click', (e) => {
+        const isDesktop = window.matchMedia('(min-width: 992px)').matches;
+        if (isDesktop) return; // desktop handled by CSS :hover
+
+        e.preventDefault();
+        const parentLi = link.parentElement;
+        const subMenu = parentLi.querySelector('ul');
+
+        if (!subMenu) return;
+
+        if (subMenu.classList.contains('dropdown-active')) {
+          subMenu.classList.remove('dropdown-active');
+        } else {
+          // Close sibling submenus
+          const siblings = parentLi.parentElement.querySelectorAll(':scope > li > ul.dropdown-active');
+          siblings.forEach(sib => sib.classList.remove('dropdown-active'));
+          subMenu.classList.add('dropdown-active');
+        }
+      });
+    });
+
+    // Close mobile menu when clicking outside panel
+    document.addEventListener('click', (e) => {
+      const navmenu = document.getElementById('navmenu');
+      if (!body.classList.contains('mobile-nav-active')) return;
+      if (!navmenu.contains(e.target)) {
+        body.classList.remove('mobile-nav-active');
+        mobileToggle && mobileToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // Close mobile menu on resize to desktop
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 992 && body.classList.contains('mobile-nav-active')) {
+        body.classList.remove('mobile-nav-active');
+        mobileToggle && mobileToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+  </script>
+</body>
+</html>
