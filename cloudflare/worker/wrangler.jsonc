@@ -12,6 +12,6 @@
   "vars": {
     "ACCESS_TEAM_DOMAIN": "https://YOUR-TEAM.cloudflareaccess.com",
     "ACCESS_AUD": "YOUR-CLOUDFLARE-ACCESS-APPLICATION-AUD",
-    "FRONTEND_ORIGIN": "https://YOUR-ORG.github.io"
+    "FRONTEND_ORIGIN": "https://nyotaprojectlaikipia2026cohort8.github.io"
   }
 }
