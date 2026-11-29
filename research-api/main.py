@@ -1,5 +1,5 @@
 from __future__ import annotations
-import os, re, uuid, sqlite3, html, io
+import os, re, uuid, sqlite3, html, io, hmac
 from pathlib import Path
 from datetime import datetime, timezone
 from typing import Optional
@@ -32,7 +32,7 @@ def guard(token:Optional[str]):
     expected=os.getenv('SRHR_API_TOKEN','').strip()
     if not expected:
         raise HTTPException(503,'Research API is not configured for authenticated access.')
-    if token != f'Bearer {expected}':
+    if not hmac.compare_digest(token or '', f'Bearer {expected}'):
         raise HTTPException(401,'Authentication required')
 def extract(path:Path)->str:
     ext=path.suffix.lower()
