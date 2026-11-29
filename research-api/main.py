@@ -29,8 +29,11 @@ def init():
     with sqlite3.connect(DB) as c:c.execute('''CREATE TABLE IF NOT EXISTS reports(id TEXT PRIMARY KEY,title TEXT,county TEXT,theme TEXT,filename TEXT,created_at TEXT,report_path TEXT,pdf_path TEXT,word_count INTEGER,source_hash TEXT)''')
 init()
 def guard(token:Optional[str]):
-    expected=os.getenv('SRHR_API_TOKEN','')
-    if expected and token!=f'Bearer {expected}':raise HTTPException(401,'Authentication required')
+    expected=os.getenv('SRHR_API_TOKEN','').strip()
+    if not expected:
+        raise HTTPException(503,'Research API is not configured for authenticated access.')
+    if token != f'Bearer {expected}':
+        raise HTTPException(401,'Authentication required')
 def extract(path:Path)->str:
     ext=path.suffix.lower()
     try:
@@ -90,13 +93,15 @@ def county_reports(county:str,authorization:Optional[str]=Header(None)):
     if not rows:raise HTTPException(404,'No indexed documents for this county yet. Upload a report first.')
     rid=rows[0][0];base=os.getenv('PUBLIC_API_URL','').rstrip('/');return {'county':county,'count':len(rows),'html_url':f'{base}/reports/{rid}' if base else f'/reports/{rid}','pdf_url':f'{base}/reports/{rid}/pdf' if base else f'/reports/{rid}/pdf','documents':[{'id':r[0],'title':r[1],'county':r[2],'theme':r[3],'created_at':r[4]} for r in rows]}
 @app.get('/reports/{rid}',response_class=HTMLResponse)
-def report(rid:str):
+def report(rid:str,authorization:Optional[str]=Header(None)):
+    guard(authorization)
     if not re.fullmatch(r'[a-f0-9]{32}',rid):raise HTTPException(404,'Report not found')
     p=REPORTS/f'{rid}.html'
     if not p.exists():raise HTTPException(404,'Report not found')
     return HTMLResponse(p.read_text(encoding='utf-8'))
 @app.get('/reports/{rid}/pdf')
-def report_pdf(rid:str):
+def report_pdf(rid:str,authorization:Optional[str]=Header(None)):
+    guard(authorization)
     if not re.fullmatch(r'[a-f0-9]{32}',rid):raise HTTPException(404,'Report not found')
     p=REPORTS/f'{rid}.pdf'
     if not p.exists():raise HTTPException(404,'Report not found')
