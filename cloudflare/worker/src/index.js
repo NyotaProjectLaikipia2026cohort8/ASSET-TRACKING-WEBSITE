@@ -53,6 +53,7 @@ export default {
     try {
       await verifyAccess(request, env);
     } catch (error) {
+      console.error(JSON.stringify({ event: "access_verification_failed", name: error && error.name ? error.name : "Error" }));
       return new Response(JSON.stringify({
         ok: false, error: "Authentication required."
       }), {
@@ -102,6 +103,7 @@ export default {
         status: response.status, statusText: response.statusText, headers: outputHeaders
       });
     } catch (error) {
+      console.error(JSON.stringify({ event: "research_upstream_failed", name: error && error.name ? error.name : "Error" }));
       return new Response(JSON.stringify({
         ok: false, error: "The secure research service is unavailable."
       }), {
