@@ -21,6 +21,7 @@ export function parseRoleMap(raw) {
     if (!key || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(key)) {
       throw new Error("ROLE_MAP contains an invalid email address.");
     }
+    if (Object.hasOwn(output, key)) throw new Error("ROLE_MAP contains duplicate email addresses after normalisation.");
     if (!Object.hasOwn(ROLE_PERMISSIONS, role)) {
       throw new Error("ROLE_MAP contains an unsupported role.");
     }
