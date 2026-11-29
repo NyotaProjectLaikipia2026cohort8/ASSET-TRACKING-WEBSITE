@@ -40,7 +40,7 @@ pip install -r requirements.txt
 uvicorn main:app --reload --port 8000
 ```
 
-Set deployment environment variables from `.env.example`. Use a persistent volume for `SRHR_DATA_DIR`; ephemeral serverless filesystems will lose uploaded documents and the SQLite index. Configure `SRHR_ALLOWED_ORIGINS` to the exact deployed website origin and `PUBLIC_API_URL` to the HTTPS API origin. Then set `PYTHON_API_URL` in `assets/js/srhr-config.js`.
+Set deployment environment variables from `.env.example`. Use a persistent volume for `SRHR_DATA_DIR`; ephemeral serverless filesystems will lose uploaded documents and the SQLite index. Configure `SRHR_ALLOWED_ORIGINS` to the exact deployed website origin and `PUBLIC_API_URL` to the public Cloudflare Worker API hostname (not the private Python origin). Then set `PYTHON_API_URL` in `assets/js/srhr-config.js`.
 
 The API now fails closed when `SRHR_API_TOKEN` is missing and requires the bearer token for analysis, report-index and report-download routes. Do not put a bearer token in public JavaScript. A Cloudflare Worker proxy starter is provided in `cloudflare/worker/`; it verifies the Cloudflare Access JWT and injects the API token server-side. Deploy the Worker behind a Cloudflare Access application, restrict the API origin to the Worker/private network, and follow `SECURITY.md`. Keep upload storage private; publish only reviewed report outputs. Configure rate limits, file scanning, backups and retention before production.
 
