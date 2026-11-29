@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 const authConfig=window.SRHR_CONFIG||{};
-const authBase=String(authConfig.AUTH_API_URL||'').replace(/\\/$/,'');
+let authBase=String(authConfig.AUTH_API_URL||'');while(authBase.endsWith('/'))authBase=authBase.slice(0,-1);
 const identityStatus=$('identityStatus');
 async function loadIdentity(){if(!identityStatus)return;if(!authBase){identityStatus.textContent='IDENTITY NOT CONFIGURED';return}identityStatus.textContent='CHECKING IDENTITY';try{const response=await fetch(authBase+'/api/session',{method:'GET',credentials:'include',headers:{Accept:'application/json'},cache:'no-store'});const result=await response.json().catch(()=>({}));if(!response.ok||!result.ok){identityStatus.textContent=response.status===401?'SIGN-IN REQUIRED':'ACCESS NOT GRANTED';$('identityAvatar').textContent='—';return}identityStatus.textContent=String(result.identity.role).replace(/_/g,' ').toUpperCase();$('identityAvatar').textContent=String(result.identity.email||'FI').slice(0,2).toUpperCase();$('identityAvatar').title=result.identity.email+' · '+result.identity.role}catch(_){identityStatus.textContent='IDENTITY UNAVAILABLE';$('identityAvatar').textContent='—'}}
 loadIdentity();
