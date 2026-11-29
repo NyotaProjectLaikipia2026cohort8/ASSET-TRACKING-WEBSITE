@@ -50,6 +50,19 @@ Recommended production path: browser → HTTPS Cloudflare-protected API hostname
 
 This repository contains no Cloudflare credentials or live R2 bucket binding. Cloudflare is therefore an integration point, not yet a deployed storage service.
 
+## 3A. Cloudflare Access Worker proxy
+
+The Worker source is in `cloudflare/worker/`. It uses Wrangler JSONC configuration, Cloudflare Access JWT verification, server-side API token injection, exact-origin CORS, streaming request/response forwarding, and structured error logs.
+
+1. Create a Cloudflare Access self-hosted application for the Worker API hostname and define the allowed users/groups.
+2. Copy the Access team domain and application audience into `cloudflare/worker/wrangler.jsonc`. Set `API_ORIGIN` to the private HTTPS Python service origin, `FRONTEND_ORIGIN` to the exact site origin, and optionally `ALLOWED_EMAILS`.
+3. From `cloudflare/worker/`, run `npm install`.
+4. Set the API token as a Worker secret: `npx wrangler secret put API_TOKEN`. Set the same random value as `SRHR_API_TOKEN` in the Python service environment. Do not commit either value.
+5. Run `npx wrangler deploy --dry-run`, then deploy with `npx wrangler deploy` after review.
+6. Restrict the Python origin so it cannot be reached directly from the public internet; allow the Worker/private tunnel path only. Keep the Access application and API hostname under a domain you control.
+
+The Worker verifies the Access JWT and then adds the private bearer token. The browser must never receive the bearer token. The current FieldInsight UI is not yet wired to call this proxy; frontend integration must use the Access session and credentialed CORS after the hostname/domain setup is confirmed.
+
 ## 4. Research and privacy safeguards
 
 - Never upload identifiable respondent records or confidential facility-level material unless the client has approved the processing, lawful basis, retention and access controls.
