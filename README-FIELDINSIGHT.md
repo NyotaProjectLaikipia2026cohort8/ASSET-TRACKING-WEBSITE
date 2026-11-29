@@ -4,8 +4,9 @@ This upgrade is additive. The original SRHR toolkit and its interview/facility-a
 
 ## What is implemented in this repository
 
-- Responsive FieldInsight workspace styling in `assets/css/srhr-platform.css`.
-- Browser interactions in `assets/js/srhr-platform.js`: asset preview search/filter, CSV export, local preview registration, Python upload and county-report links.
+- Enterprise workspace shell in `index.html`, styled by `assets/css/fieldinsight-enterprise.css`.
+- Workspace navigation, mobile drawer, sample asset filtering/CSV export, guided four-form preview, county brief preview and local document intake checks in `assets/js/fieldinsight-enterprise.js`.
+- The previous SRHR workspace scripts and styles remain in the repository for reference; the new landing page does not load the legacy template scripts.
 - Public endpoint placeholders in `assets/js/srhr-config.js` (no secrets belong here).
 - Python FastAPI service in `research-api/`: PDF/DOCX/TXT text extraction, county/theme classification, indexed report metadata, HTML evidence briefs and downloadable text-based PDFs.
 - Apps Script starter backend in `apps-script/Code.gs`: assets, movements, maintenance, checkpoints and audit log sheets with Google-account allowlisting.
@@ -40,7 +41,7 @@ uvicorn main:app --reload --port 8000
 
 Set deployment environment variables from `.env.example`. Use a persistent volume for `SRHR_DATA_DIR`; ephemeral serverless filesystems will lose uploaded documents and the SQLite index. Configure `SRHR_ALLOWED_ORIGINS` to the exact deployed website origin and `PUBLIC_API_URL` to the HTTPS API origin. Then set `PYTHON_API_URL` in `assets/js/srhr-config.js`.
 
-The API has an optional bearer-token guard. Do not put a bearer token in public JavaScript. For a public GitHub Pages frontend, put the Python service behind Cloudflare Access or a Cloudflare Worker proxy that authenticates the user and forwards requests server-side. Keep upload storage private; publish only reviewed report outputs. Configure rate limits, file scanning, backups and retention before production.
+The API now fails closed when `SRHR_API_TOKEN` is missing and requires the bearer token for analysis, report-index and report-download routes. Do not put a bearer token in public JavaScript. A Cloudflare Worker proxy starter is provided in `cloudflare/worker/`; it verifies the Cloudflare Access JWT and injects the API token server-side. Deploy the Worker behind a Cloudflare Access application, restrict the API origin to the Worker/private network, and follow `SECURITY.md`. Keep upload storage private; publish only reviewed report outputs. Configure rate limits, file scanning, backups and retention before production.
 
 ## 3. Cloudflare deployment pattern
 
@@ -62,3 +63,10 @@ The partner marketplace is visually separate from the research record. Ads must 
 ## Current deployment status
 
 The UI and backend source files have been committed to GitHub. No Apps Script web app, Python hosting service, Cloudflare Access policy or R2 bucket has been deployed from this repository yet. Live data and document processing will remain disconnected until the endpoints are deployed and configured.
+
+
+## Enterprise workspace release
+
+The branch `upgrade/fieldinsight-production-workspace` contains the redesigned six-view landing workspace, responsive design system, guided demonstration forms, asset filtering/export, county preview, private research API authentication hardening, and a Cloudflare Access Worker proxy starter. The frontend deliberately labels all records and previews as demonstration-only. It does not yet submit field forms or connect the new UI to live asset records.
+
+Before release, review `SECURITY.md`. The four field instruments need a separately approved, authenticated submission API and migration of the complete legacy question banks. Do not deploy the current form previews for real field collection.
