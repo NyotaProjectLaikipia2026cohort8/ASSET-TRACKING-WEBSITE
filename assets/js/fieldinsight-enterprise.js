@@ -1,5 +1,10 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
+const authConfig=window.SRHR_CONFIG||{};
+const authBase=String(authConfig.AUTH_API_URL||'').replace(/\\/$/,'');
+const identityStatus=$('identityStatus');
+async function loadIdentity(){if(!identityStatus)return;if(!authBase){identityStatus.textContent='IDENTITY NOT CONFIGURED';return}identityStatus.textContent='CHECKING IDENTITY';try{const response=await fetch(authBase+'/api/session',{method:'GET',credentials:'include',headers:{Accept:'application/json'},cache:'no-store'});const result=await response.json().catch(()=>({}));if(!response.ok||!result.ok){identityStatus.textContent=response.status===401?'SIGN-IN REQUIRED':'ACCESS NOT GRANTED';$('identityAvatar').textContent='—';return}identityStatus.textContent=String(result.identity.role).replace(/_/g,' ').toUpperCase();$('identityAvatar').textContent=String(result.identity.email||'FI').slice(0,2).toUpperCase();$('identityAvatar').title=result.identity.email+' · '+result.identity.role}catch(_){identityStatus.textContent='IDENTITY UNAVAILABLE';$('identityAvatar').textContent='—'}}
+loadIdentity();
 const counties=['Baringo','Bomet','Bungoma','Busia','Elgeyo-Marakwet','Embu','Garissa','Homa Bay','Isiolo','Kajiado','Kakamega','Kericho','Kiambu','Kilifi','Kirinyaga','Kisii','Kisumu','Kitui','Kwale','Laikipia','Lamu','Machakos','Makueni','Mandera','Marsabit','Meru','Migori','Mombasa','Murang’a','Nairobi','Nakuru','Nandi','Narok','Nyamira','Nyandarua','Nyeri','Samburu','Siaya','Taita-Taveta','Tana River','Tharaka-Nithi','Trans Nzoia','Turkana','Uasin Gishu','Vihiga','Wajir','West Pokot'];
 const assets=[
 {id:'SRHR-LAI-0001',name:'Field tablet',category:'ICT equipment',county:'Laikipia',location:'Nanyuki',custodian:'Field research team',condition:'Good'},
