@@ -54,4 +54,6 @@ test("field submissions are not granted by any role in the current route policy"
 test("malformed and unsupported role maps are rejected", () => {
   assert.throws(() => parseRoleMap("{"), /valid JSON/);
   assert.throws(() => parseRoleMap(JSON.stringify({ "bad@example.test": "superuser" })), /unsupported role/);
+  assert.throws(() => parseRoleMap(JSON.stringify({ "A@example.test": "admin", "a@example.test": "field_officer" })), /duplicate email/);
+  assert.throws(() => parseRoleMap(""), /not configured/);
 });
