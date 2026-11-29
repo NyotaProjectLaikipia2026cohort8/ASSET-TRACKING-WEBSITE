@@ -1,5 +1,6 @@
-// Public endpoint configuration only. Never put API keys or secrets in this file.
+// Public endpoint configuration only. Never put API keys, tokens or role maps here.
 window.SRHR_CONFIG = {
-  APPS_SCRIPT_URL: '', // Paste the deployed Apps Script /exec URL after deployment.
-  PYTHON_API_URL: ''  // Paste the HTTPS Python API URL after deployment.
+  APPS_SCRIPT_URL: '', // Add only after the separately authenticated asset service is approved.
+  PYTHON_API_URL: '',  // Do not expose a private Python origin to the browser.
+  AUTH_API_URL: ''     // Cloudflare Worker origin, e.g. https://fieldinsight-access-proxy.<account>.workers.dev
 };
