@@ -1,0 +1,1 @@
+// Copy to srhr-config.js and set the deployed endpoints. Never place secret keys here.\nwindow.SRHR_CONFIG = { APPS_SCRIPT_URL: '', PYTHON_API_URL: '' };\n
