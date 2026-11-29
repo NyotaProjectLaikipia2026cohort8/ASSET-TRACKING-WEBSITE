@@ -27,6 +27,8 @@ jobs:
         run: |
           npm install
           node --check src/index.js
+          node --check src/authz.js
+          npm test
           npx wrangler deploy --dry-run
       - name: Check Apps Script syntax
         run: cp apps-script/Code.gs /tmp/fieldinsight-code.js && node --check /tmp/fieldinsight-code.js
