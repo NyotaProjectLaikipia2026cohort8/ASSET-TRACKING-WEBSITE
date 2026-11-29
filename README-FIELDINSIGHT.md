@@ -17,7 +17,8 @@ This upgrade is additive. The original SRHR toolkit and its interview/facility-a
 2. Open Extensions → Apps Script and paste `apps-script/Code.gs` into `Code.gs`.
 3. In Project Settings → Script Properties, add:
    - `SPREADSHEET_ID`: the ID of the dedicated spreadsheet.
-   - `ALLOWED_EMAILS`: comma-separated Google accounts allowed to administer the asset register.
+   - `ALLOWED_EMAILS`: comma-separated approved Google accounts (legacy allowlist; accounts default to viewer).
+   - `ROLE_MAP`: JSON mapping lowercase email addresses to roles, for example `{"admin@example.org":"admin","asset.manager@example.org":"asset_manager","auditor@example.org":"viewer","finance@example.org":"finance"}`. Supported roles are `admin`, `asset_manager`, `viewer` and `finance`. Field visibility is minimised by role: viewers do not receive custodian, serial number or purchase cost; asset managers receive custodian and serial number but not purchase cost; finance receives purchase cost but not custodian or serial number; admins receive all asset fields.
 4. Run `setup()` once from the editor and approve the requested spreadsheet permissions.
 5. Deploy → New deployment → Web app. Set **Execute as: User accessing the web app** and restrict access to the organisation's Google accounts. Do not deploy the asset database anonymously.
 6. Copy the deployed `/exec` URL into `assets/js/srhr-config.js` as `APPS_SCRIPT_URL`.
