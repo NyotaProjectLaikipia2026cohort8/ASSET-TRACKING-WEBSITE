@@ -52,7 +52,33 @@ export default {
     }
     try {
       await verifyAccess(request, env);
-      if (!env.API_ORIGIN) throw new Error("API origin is not configured.");
+    } catch (error) {
+      return new Response(JSON.stringify({
+        ok: false, error: "Authentication required."
+      }), {
+        status: 401,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          ...corsHeaders(origin, env),
+          "Cache-Control": "no-store"
+        }
+      });
+    }
+
+    if (!env.API_ORIGIN || !env.API_TOKEN) {
+      return new Response(JSON.stringify({
+        ok: false, error: "The secure research service is not configured."
+      }), {
+        status: 503,
+        headers: {
+          "Content-Type": "application/json; charset=utf-8",
+          ...corsHeaders(origin, env),
+          "Cache-Control": "no-store"
+        }
+      });
+    }
+
+    try {
       const upstream = new URL(incoming.pathname + incoming.search, env.API_ORIGIN);
       const headers = new Headers(request.headers);
       headers.delete("Cf-Access-Jwt-Assertion");
@@ -76,15 +102,10 @@ export default {
         status: response.status, statusText: response.statusText, headers: outputHeaders
       });
     } catch (error) {
-      const message = String(error.message || error);
-      const status = message.includes("Authentication") ||
-        message.includes("authorised") ? 401 : 503;
       return new Response(JSON.stringify({
-        ok: false,
-        error: status === 401 ? "Authentication required." :
-          "The secure research service is unavailable."
+        ok: false, error: "The secure research service is unavailable."
       }), {
-        status,
+        status: 503,
         headers: {
           "Content-Type": "application/json; charset=utf-8",
           ...corsHeaders(origin, env),
