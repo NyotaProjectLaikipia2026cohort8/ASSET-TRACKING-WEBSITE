@@ -43,7 +43,7 @@ def extract(path:Path)->str:
     except HTTPException:raise
     except Exception as e:raise HTTPException(422,f'Could not read document: {e}')
 def classify(text:str,selected:str):
-    lower=text.lower();county=selected if selected not in ('Auto-detect','Other / not specified') else next((c for c in COUNTIES if re.search(r'\\b'+re.escape(c.lower())+r'\\b',lower)), 'Not specified')
+    lower=text.lower();county=selected if selected not in ('Auto-detect','Other / not specified') else next((c for c in COUNTIES if re.search(r'\b'+re.escape(c.lower())+r'\b',lower)), 'Not specified')
     if selected=='All counties / National':county='National / multi-county'
     theme=selected if selected!='Auto-classify' else max(THEMES,key=lambda k:sum(lower.count(w) for w in THEMES[k]))
     scores={k:sum(lower.count(w) for w in words) for k,words in THEMES.items()}
