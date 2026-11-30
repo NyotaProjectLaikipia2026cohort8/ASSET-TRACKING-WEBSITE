@@ -1,0 +1,38 @@
+name: FieldInsight quality checks
+
+on:
+  push:
+    branches: ["main", "upgrade/**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check frontend JavaScript
+        run: node --check assets/js/fieldinsight-enterprise.js
+      - name: Check Cloudflare Worker syntax
+        working-directory: cloudflare/worker
+        run: |
+          npm install
+          node --check src/index.js
+          node --check src/authz.js
+          npm test
+          npx wrangler deploy --dry-run
+      - name: Check Apps Script syntax
+        run: cp apps-script/Code.gs /tmp/fieldinsight-code.js && node --check /tmp/fieldinsight-code.js
+      - name: Compile research API
+        run: python -m compileall -q research-api
+      - name: Validate frontend references and navigation
+        run: python scripts/validate_frontend.py

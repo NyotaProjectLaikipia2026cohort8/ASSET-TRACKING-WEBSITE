@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "fieldinsight-access-proxy",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-29",
+  "upload_source_maps": true,
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.05 }
+  },
+  "vars": {
+    "FRONTEND_ORIGIN": "https://nyotaprojectlaikipia2026cohort8.github.io"
+  }
+}
