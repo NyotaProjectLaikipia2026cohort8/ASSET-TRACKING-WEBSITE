@@ -2,7 +2,7 @@
 
 ## Current release status
 
-The GitHub Pages interface is a public demonstration workspace. The Cloudflare Worker source implements identity and role checks, but the live Access application, Worker deployment and real user identities are not configured. The data adapters are intentionally disconnected. Do not collect real participant, facility-confidential, payment or other sensitive data.
+The GitHub Pages interface is a public demonstration workspace. The Cloudflare Worker is deployed at `https://fieldinsight-access-proxy.samterrencekabatha.workers.dev`; its Access redirect has been observed, and the server-side `ROLE_MAP` has been provisioned for three named accounts. Successful interactive sign-in and browser-based role verification are still pending. The data adapters are intentionally disconnected. Do not collect real participant, facility-confidential, payment or other sensitive data.
 
 ## Trust boundaries
 
