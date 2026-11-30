@@ -36,7 +36,7 @@ Field officers deliberately have no access to the asset register until county/as
 1. Enable Cloudflare Zero Trust Access on the account.
 2. Deploy the Worker from `cloudflare/worker/` after reviewing its source.
 3. Protect the Worker hostname (the `workers.dev` hostname is supported) with an Access application and an explicit allow policy for the three named test users or an approved organisation identity group. Do not use an unrestricted `Everyone` policy.
-4. Copy the Access team domain and application AUD into `cloudflare/worker/wrangler.jsonc`.
+4. Store the Access team issuer and application AUD as Worker secrets with `npx wrangler secret put ACCESS_TEAM_DOMAIN` and `npx wrangler secret put ACCESS_AUD`. Do not put either value in `wrangler.jsonc` or browser files.
 5. Set `FRONTEND_ORIGIN` to the exact GitHub Pages origin, for example `https://OWNER.github.io`. An origin does not include the repository path.
 6. Provision each person individually in the identity provider and assign a role in a JSON mapping stored as a Worker secret. Example only:
    ```json
@@ -47,7 +47,7 @@ Field officers deliberately have no access to the asset register until county/as
    }
    ```
    Store it with `npx wrangler secret put ROLE_MAP`. The `example.test` addresses are synthetic test fixtures, not real accounts. Never commit real emails or role maps to GitHub.
-7. Set `AUTH_API_URL` in `assets/js/srhr-config.js` to the deployed Worker origin. This public URL is not a secret.
+7. Set `AUTH_API_URL` in `assets/js/srhr-config.js` to the deployed Worker origin. The repository branch now points to `https://fieldinsight-access-proxy.samterrencekabatha.workers.dev`. This public URL is not a secret.
 8. Configure Access CORS for the exact GitHub Pages origin. Cross-origin browser requests need the Access `CF_Authorization` cookie and `credentials: "include"`. Configure Access to bypass OPTIONS preflights to the Worker while preserving the Worker's exact-origin CORS checks. Confirm third-party-cookie behaviour in the target browsers.
 9. Keep `API_TOKEN` unset until a reviewed data adapter is implemented. Never expose service tokens in browser JavaScript.
 
